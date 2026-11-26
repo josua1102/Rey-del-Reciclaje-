@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b45">
+  <title>El Rey del Reciclaje 2.0</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" data-view="home"><span class="brand-mark">♻</span><span>EL REY DEL<br>RECICLAJE <small>AVENTURA 2.0</small></span></a>
+      <div class="top-stats">
+        <span class="stat-pill">⭐ <b id="topPoints">0</b></span>
+        <span class="stat-pill">🌱 Nv. <b id="topLevel">1</b></span>
+      </div>
+    </header>
+
+    <main>
+      <section id="authView" class="auth-layout">
+        <div class="hero-panel">
+          <div class="eyebrow">UNA AVENTURA POR EL PLANETA</div>
+          <h1>¡Convertite en<br><em>guardián</em> del planeta!</h1>
+          <p>Superá desafíos, recuperá mundos y aprendé a cuidar nuestro hogar.</p>
+          <div class="hero-art" aria-hidden="true"><span>🌎</span><span>🌳</span><span>🦋</span><span>♻️</span></div>
+        </div>
+        <div class="auth-card">
+          <div class="tabs"><button class="tab active" data-auth="login">Ingresar</button><button class="tab" data-auth="register">Crear cuenta</button></div>
+          <form id="authForm">
+            <label>Nombre de jugador<input id="username" autocomplete="username" required placeholder="Tu nombre"></label>
+            <label id="emailLabel">Correo electrónico<input id="email" type="email" autocomplete="email" required placeholder="nombre@correo.com"></label>
+            <label>Contraseña<input id="password" type="password" autocomplete="current-password" minlength="4" required placeholder="Mínimo 4 caracteres"></label>
+            <button class="primary full" type="submit" id="authSubmit">Entrar a la aventura <span>→</span></button>
+            <p class="form-note" id="authNote">Tu progreso de prueba se guarda en este dispositivo.</p>
+            <p class="message" id="authMessage" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="gameView" class="hidden">
+        <div class="welcome-row">
+          <div><div class="eyebrow">¡QUÉ BUENO VERTE!</div><h1>Hola, <span id="welcomeName">Guardián</span> <span>👋</span></h1><p>El planeta necesita tu ayuda. ¿Qué misión elegís hoy?</p></div>
+          <div class="level-card"><div class="level-icon">🌿</div><div><b id="levelName">Aprendiz verde</b><small>Nivel <span id="levelNumber">1</span></small></div></div>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-head"><b>Tu progreso ecológico</b><span><b id="points">0</b> puntos</span></div>
+          <div class="progress-track"><div id="xpBar" class="progress-fill"></div></div>
+          <small id="xpText">0 / 100 XP para el próximo nivel</small>
+        </div>
+
+        <nav class="main-nav" aria-label="Secciones">
+          <button class="nav-btn active" data-view="home">🏡 Inicio</button>
+          <button class="nav-btn" data-view="worlds">🗺️ Aventuras</button>
+          <button class="nav-btn" data-view="achievements">🏅 Logros</button>
+          <button class="nav-btn" data-view="ranking">🏆 Ranking</button>
+          <button class="nav-btn" data-view="profile">👤 Mi perfil</button>
+          <button class="nav-btn" data-view="admin">🛠️ Admin</button>
+        </nav>
+
+        <section id="homePage" class="page">
+          <div class="section-heading"><div><div class="eyebrow">ELEGÍ TU DESAFÍO</div><h2>Misiones disponibles</h2></div><span class="live-tag">● MODO AVENTURA</span></div>
+          <div class="mission-grid">
+            <article class="mission-card feature-card"><div class="mission-art forest">🧺🌲</div><div class="mission-copy"><span class="tag">MINIJUEGO 01</span><h3>Reciclaje correcto</h3><p>Separá cada residuo en el contenedor indicado.</p><button class="primary" data-game="sort">Jugar ahora →</button></div></article>
+            <article class="mission-card"><div class="mission-art quiz-art">🧠💡</div><div class="mission-copy"><span class="tag">MINIJUEGO 02</span><h3>Ecoquiz</h3><p>Poné a prueba tus conocimientos ecológicos.</p><button class="secondary" data-game="quiz">Comenzar →</button></div></article>
+            <article class="mission-card"><div class="mission-art clean-art">🌳🧤</div><div class="mission-copy"><span class="tag">MINIJUEGO 03</span><h3>Limpia el planeta</h3><p>Elegí los residuos para recuperar el parque.</p><button class="secondary" data-game="clean">Comenzar →</button></div></article>
+            <article class="mission-card"><div class="mission-art memory-art">🃏🍃</div><div class="mission-copy"><span class="tag">MINIJUEGO 04</span><h3>Memoria ecológica</h3><p>Encontrá las parejas de símbolos iguales.</p><button class="secondary" data-game="memory">Comenzar →</button></div></article>
+          </div>
+          <div class="tip-banner"><span>💚</span><div><b>Consejo del guardián</b><p>Separar los residuos es un pequeño hábito que puede generar un gran cambio.</p></div></div>
+        </section>
+
+        <section id="worldsPage" class="page hidden">
+          <div class="section-heading"><div><div class="eyebrow">EXPLORÁ Y RECUPERÁ</div><h2>Mapa de aventuras</h2></div></div>
+          <div class="world-grid">
+            <article class="world-card unlocked"><div class="world-emoji">🌳</div><div><span class="tag">MUNDO 01 · DISPONIBLE</span><h3>El Bosque Verde</h3><p>Aprendé a separar residuos y cuidá la naturaleza.</p><button class="primary" data-game="sort">Explorar →</button></div></article>
+            <article class="world-card"><div class="world-emoji">🏙️</div><div><span class="tag">MUNDO 02 · NIVEL 2</span><h3>Ciudad Limpia</h3><p>Ayudá a los vecinos con nuevos desafíos.</p><button class="secondary" disabled>Próximamente 🔒</button></div></article>
+            <article class="world-card"><div class="world-emoji">🌊</div><div><span class="tag">MUNDO 03 · NIVEL 3</span><h3>Océano Azul</h3><p>Protegé el agua y la vida marina.</p><button class="secondary" disabled>Próximamente 🔒</button></div></article>
+          </div>
+        </section>
+
+        <section id="achievementsPage" class="page hidden">
+          <div class="section-heading"><div><div class="eyebrow">TUS RECOMPENSAS</div><h2>Mis logros</h2></div></div>
+          <div id="achievementGrid" class="achievement-grid"></div>
+        </section>
+
+        <section id="rankingPage" class="page hidden">
+          <div class="section-heading"><div><div class="eyebrow">LOS MÁS DESTACADOS</div><h2>Ranking de guardianes</h2></div></div>
+          <div class="panel"><div id="rankingList"></div><p class="form-note">En esta primera versión el ranking se calcula con las cuentas creadas en este mismo navegador. Más adelante lo conectaremos para que sea compartido.</p></div>
+        </section>
+
+        <section id="profilePage" class="page hidden">
+          <div class="section-heading"><div><div class="eyebrow">TU IDENTIDAD ECOLÓGICA</div><h2>Mi perfil</h2></div></div>
+          <div class="profile-panel"><div class="avatar">🧑‍🌾</div><div><h2 id="profileName">Guardián</h2><p id="profileEmail"></p><div class="profile-stats"><span>⭐ <b id="profilePoints">0</b> puntos</span><span>🌱 Nivel <b id="profileLevel">1</b></span><span>🎮 <b id="gamesPlayed">0</b> juegos</span></div></div></div>
+          <div class="panel"><h3>Actividad reciente</h3><div id="historyList" class="history-list"></div></div>
+          <button class="danger" id="logoutBtn">Cerrar sesión</button>
+        </section>
+
+        <section id="adminPage" class="page hidden">
+          <div class="section-heading"><div><div class="eyebrow">HERRAMIENTAS DE PRUEBA</div><h2>Panel de administrador</h2></div></div>
+          <div class="notice">Este panel es una vista de demostración local, no tiene seguridad de administrador todavía. La protección real se agregará al conectar Firebase.</div>
+          <div class="panel"><h3>Resumen de jugadores en este dispositivo</h3><div class="admin-stats"><div><b id="adminUsers">0</b><small>Jugadores</small></div><div><b id="adminGames">0</b><small>Partidas</small></div><div><b id="adminPoints">0</b><small>Puntos acumulados</small></div></div><button class="danger" id="resetBtn">Borrar datos de prueba</button></div>
+        </section>
+
+        <section id="gamePanel" class="game-panel hidden" aria-live="polite">
+          <div class="game-top"><div><span class="tag">DESAFÍO ECOLÓGICO</span><h2 id="gameTitle">Minijuego</h2></div><button class="close-btn" id="closeGame" aria-label="Cerrar juego">✕</button></div>
+          <div id="gameContent"></div>
+        </section>
+      </section>
+    </main>
+    <footer>EL REY DEL RECICLAJE 2.0 <span>·</span> Cada acción cuenta 🌎</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

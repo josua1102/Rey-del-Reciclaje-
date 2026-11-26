@@ -1,0 +1,15 @@
+EL REY DEL RECICLAJE 2.0 — PROTOTIPO INICIAL
+
+CÓMO ABRIR:
+1. Descomprimí la carpeta.
+2. Abrí index.html con Chrome o Firefox, o abrí la carpeta en Visual Studio Code.
+3. Si usás VS Code, podés iniciar index.html con la extensión Live Server.
+4. Creá una cuenta nueva y probá los cuatro minijuegos.
+
+ARCHIVOS:
+- index.html: estructura y pantallas.
+- styles.css: diseño adaptable a celular y computadora.
+- app.js: registro local, progreso, minijuegos, logros y ranking local.
+
+IMPORTANTE:
+Esta es una primera versión de demostración. Las cuentas y el progreso se guardan solamente en el navegador/dispositivo mediante localStorage. No es un sistema seguro de cuentas ni un ranking mundial. No uses contraseñas importantes. La conexión con Firebase, la sincronización entre dispositivos y la seguridad real del panel administrador se harán en una etapa posterior.
